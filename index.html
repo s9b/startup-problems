@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Startup Problem Database — For Every Founder on Earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0A0A0F;
+  --surface: #111118;
+  --surface2: #16161F;
+  --border: rgba(255,255,255,0.07);
+  --border-bright: rgba(255,255,255,0.14);
+  --text: #F0EEF8;
+  --muted: #7B79A0;
+  --hint: #443F62;
+  --accent: #7B61FF;
+  --accent2: #FF6B6B;
+  --accent3: #00D4AA;
+  --accent-glow: rgba(123, 97, 255, 0.15);
+  --green: #00D4AA;
+  --green-bg: rgba(0,212,170,0.08);
+  --amber: #FFB443;
+  --amber-bg: rgba(255,180,67,0.08);
+  --red: #FF6B6B;
+  --red-bg: rgba(255,107,107,0.08);
+  --blue: #61B4FF;
+  --blue-bg: rgba(97,180,255,0.08);
+  --purple: #B061FF;
+  --purple-bg: rgba(176,97,255,0.08);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  padding: 7rem 2rem 5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(123,97,255,0.12) 0%, rgba(97,180,255,0.05) 40%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-glow2 {
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 500px;
+  height: 400px;
+  background: radial-gradient(ellipse, rgba(0,212,170,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid rgba(123,97,255,0.25);
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+h1 .line1 { display: block; }
+h1 .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--blue) 50%, var(--accent3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 580px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-sub strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ─── STATS ROW ─── */
+.stats-row {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--text) 0%, var(--muted) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hint);
+}
+
+.stat-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+  margin: 0 0.5rem;
+}
+
+/* ─── SOURCE PILLS ─── */
+.sources-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sources-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hint);
+  margin-right: 4px;
+}
+
+.src-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: var(--surface);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.src-pill:hover { border-color: var(--border-bright); color: var(--text); }
+
+/* ─── CONTROLS ─── */
+.controls-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+}
+
+.controls-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 10px 14px 10px 38px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-wrap input::placeholder { color: var(--hint); }
+.search-wrap input:focus {
+  border-color: rgba(123,97,255,0.4);
+  box-shadow: 0 0 0 3px rgba(123,97,255,0.08);
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--hint);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.filters-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.chip:hover { border-color: var(--border-bright); color: var(--text); }
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(123,97,255,0.3);
+}
+
+.sort-select {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+}
+
+/* ─── MAIN GRID ─── */
+.main-area {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 2rem 6rem;
+}
+
+.results-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.result-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--hint);
+}
+
+.result-count span { color: var(--accent); }
+
+/* ─── CATEGORY SECTIONS ─── */
+.cat-section { margin-bottom: 3rem; }
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cat-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.cat-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--hint);
+  margin-left: auto;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 12px;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3), 0 0 0 1px var(--border-bright);
+  transform: translateY(-1px);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card.open {
+  border-color: rgba(123,97,255,0.35);
+  box-shadow: 0 8px 40px rgba(123,97,255,0.1), 0 0 0 1px rgba(123,97,255,0.2);
+}
+
+.card.open::before { opacity: 1; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.card-q {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  flex: 1;
+}
+
+.card-toggle {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card:hover .card-toggle, .card.open .card-toggle {
+  background: rgba(123,97,255,0.12);
+  border-color: rgba(123,97,255,0.3);
+  color: var(--accent);
+}
+
+.card.open .card-toggle { transform: rotate(45deg); }
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.tag-cat { background: var(--surface2); color: var(--muted); border-color: var(--border); }
+.tag-src { background: var(--blue-bg); color: var(--blue); border-color: rgba(97,180,255,0.15); }
+.tag-effort-Low { background: var(--green-bg); color: var(--green); border-color: rgba(0,212,170,0.15); }
+.tag-effort-Med { background: var(--amber-bg); color: var(--amber); border-color: rgba(255,180,67,0.15); }
+.tag-effort-High { background: var(--red-bg); color: var(--red); border-color: rgba(255,107,107,0.15); }
+.tag-comp-Low { background: var(--green-bg); color: var(--green); border-color: rgba(0,212,170,0.15); }
+.tag-comp-Med { background: var(--amber-bg); color: var(--amber); border-color: rgba(255,180,67,0.15); }
+.tag-comp-High { background: var(--red-bg); color: var(--red); border-color: rgba(255,107,107,0.15); }
+
+.card-why {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+
+.card.open .card-why { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── EMPTY STATE ─── */
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 5rem 2rem;
+  color: var(--hint);
+}
+
+.empty-icon { font-size: 2.5rem; margin-bottom: 1rem; opacity: 0.4; }
+.empty-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--muted); }
+.empty-sub { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em; }
+
+/* ─── FOOTER ─── */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-glow {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 300px;
+  background: radial-gradient(ellipse, rgba(123,97,255,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-brand {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.footer-credit {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.footer-credit .heart {
+  display: inline-block;
+  color: var(--accent2);
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.footer-credit strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.footer-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--hint);
+  text-align: right;
+  letter-spacing: 0.06em;
+}
+
+.footer-meta a { color: var(--muted); text-decoration: none; }
+.footer-meta a:hover { color: var(--text); }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--hint); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 700px) {
+  .hero, .main-area, .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .controls-wrap { padding: 0.75rem 1.25rem; }
+  h1 { font-size: 2.5rem; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .stat-divider { display: none; }
+  .footer-inner { flex-direction: column; text-align: center; }
+  .footer-meta { text-align: center; }
+  .stats-row { gap: 1.25rem; }
+}
+
+/* ─── CATEGORY COLORS ─── */
+.dot-b2b { background: #7B61FF; }
+.dot-health { background: #FF6B6B; }
+.dot-fintech { background: #00D4AA; }
+.dot-edtech { background: #FFB443; }
+.dot-consumer { background: #61B4FF; }
+.dot-saas { background: #B061FF; }
+.dot-agri { background: #52D68A; }
+.dot-env { background: #4ECDC4; }
+.dot-logistics { background: #FF8C61; }
+.dot-realestate { background: #FF61A8; }
+.dot-transport { background: #61D4FF; }
+.dot-ecomm { background: #FFD261; }
+.dot-home { background: #A8FF61; }
+.dot-food { background: #FF6161; }
+.dot-payment { background: #6180FF; }
+.dot-other { background: #AAAAAA; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">Open Source · Free Forever · For Every Founder</div>
+    <h1>
+      <span class="line1">The World's Problems.</span>
+      <span class="line2">Your Startup.</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>212 real, verified startup problems</strong> curated from Fix My Itch, YC Requests for Startups, Indie Hackers, Hacker News, Product Hunt, and global market research. Every card is an opportunity. Click to see why.
+    </p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num" id="total-count">212</div>
+        <div class="stat-label">Problems</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Sources</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Opportunities</div>
+      </div>
+    </div>
+    <div class="sources-row">
+      <span class="sources-label">Sources:</span>
+      <span class="src-pill">Fix My Itch (Razorpay)</span>
+      <span class="src-pill">YC RFS 2025–26</span>
+      <span class="src-pill">Indie Hackers</span>
+      <span class="src-pill">Hacker News</span>
+      <span class="src-pill">Global Research</span>
+    </div>
+  </div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls-wrap">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="Search problems, categories, keywords..." autocomplete="off" />
+    </div>
+    <div class="filters-row" id="chips">
+      <button class="chip active" data-cat="All">All</button>
+    </div>
+    <select class="sort-select" id="sortBy">
+      <option value="default">Default</option>
+      <option value="effort-low">Easy Builds First</option>
+      <option value="comp-low">Low Competition First</option>
+    </select>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main-area">
+  <div class="results-bar">
+    <div class="result-count" id="result-count">Showing <span id="shown-count">212</span> problems</div>
+  </div>
+  <div id="grid"></div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">PROBLEM→STARTUP</div>
+    <div class="footer-credit">
+      Made with <span class="heart">♥</span> by <strong>Saaz</strong> &amp; <strong>Claude</strong> hehe
+    </div>
+    <div class="footer-meta">
+      <a href="https://razorpay.com/m/fix-my-itch" target="_blank">Fix My Itch</a> ·
+      <a href="https://ycombinator.com/rfs" target="_blank">YC RFS</a> ·
+      <a href="https://indiehackers.com" target="_blank">Indie Hackers</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const ideas = [
+  // ---- FIX MY ITCH: B2B ----
+  { cat: "B2B Services", q: "Why can't SMEs negotiate favorable payment terms with large buyers?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Score 82.8 on Fix My Itch — highest in B2B. Large buyers routinely delay payments 60-90 days and small suppliers have no leverage. A platform that pools SME invoice receivables for collective negotiation or financing is a real gap." },
+  { cat: "B2B Services", q: "Why do factory owners wait days for industrial repair technicians?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Score 78.5. Every hour of downtime in manufacturing costs thousands. No 'Uber for industrial mechanics' exists for Tier 2/3 cities. A verified technician network with SLA guarantees would pay itself in minutes." },
+  { cat: "B2B Services", q: "Why can't manufacturers rely on accountable pickup logistics for outbound deliveries?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Score 79. Small manufacturers need last-mile outbound logistics with accountability — not just transport, but proof of delivery and damage insurance. Completely unsexy, completely unsolved." },
+  { cat: "B2B Services", q: "Why do freelancers ghost projects after partial payments without accountability?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Score 76. An escrow + milestone system for freelance work in India with dispute resolution. Existing platforms are foreign-first. A desi, UPI-native version is wide open." },
+  { cat: "B2B Services", q: "Why can't businesses verify new suppliers before purchasing?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Score 76. Every B2B purchase involves trust risk. A supplier verification registry with GSTIN, financials, and peer reviews would be used by every procurement team in India." },
+  { cat: "B2B Services", q: "Why do businesses struggle finding reliable contract manufacturers for small batches?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Score 75.2. D2C brands and product startups desperately need small-batch manufacturing partners. A marketplace connecting brands to MSME factories is a clear, buildable idea." },
+  { cat: "B2B Services", q: "Why can't small restaurants access wholesale ingredient pricing without large minimums?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Score 71.5. Group buying for restaurant supplies — aggregate demand from 10-20 nearby restaurants to unlock wholesale prices. Zero tech complexity, massive daily pain." },
+  { cat: "B2B Services", q: "Why do micro-SMEs waste 10+ hours weekly on invoice management?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Score 67.5. Every kirana, tailor, and small trader generates invoices manually. A WhatsApp-native invoicing tool with UPI payment link generation is a weekend project with a million customers." },
+
+  // ---- FIX MY ITCH: HOME SERVICES ----
+  { cat: "Home Services", q: "Why can't people book verified plumbers and electricians with upfront pricing?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "India has millions of local handymen but zero accountability. A simple booking + verified rating system for Tier 2 cities is totally buildable. Urban Company exists but doesn't serve smaller cities." },
+  { cat: "Home Services", q: "Why do housing society residents lose track of maintenance requests?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Every RWA runs on a chaotic WhatsApp group. A simple ticket tracker with status updates, ₹499/month per society. Zero ML needed — just a database and notifications." },
+  { cat: "Home Services", q: "Why can't people get transparent renovation quotes before work starts?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Contractor overcharging is universal. A form-based quote generator with standard rate cards per city — plumbing, painting, flooring — removes information asymmetry completely." },
+  { cat: "Home Services", q: "Why is appliance repair booking so unreliable and opaque?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Everyone has been ripped off by an 'AC repair' person. A verified technician directory with diagnostic checklists and fixed pricing for common repairs is an obvious gap." },
+
+  // ---- FIX MY ITCH: FOOD & BEVERAGE ----
+  { cat: "Food & Beverage", q: "Why can't home chefs and tiffin services manage orders and collect payments easily?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Thousands of home cooks run businesses entirely on WhatsApp. A simple daily menu + order form + UPI link generator would be transformative. No logistics needed — they handle their own." },
+  { cat: "Food & Beverage", q: "Why is tracking hostel mess and canteen expenses so manual?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Mess operators track everything in notebooks. A QR tap-in + monthly billing tool is a weekend build that thousands of college hostels, offices and factory canteens would use." },
+  { cat: "Food & Beverage", q: "Why can't consumers verify kitchen hygiene standards on food delivery apps?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Top 10 on Fix My Itch. Every food delivery customer has wondered about kitchen cleanliness. A crowd-sourced hygiene rating layer on top of existing apps — no ops needed, just data." },
+
+  // ---- FIX MY ITCH: SAAS / TOOLS ----
+  { cat: "SaaS", q: "Why do small coaching institutes manage batches and fees in Excel?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Every neighbourhood tuition centre is run on paper or Excel. Batch scheduling + fee collection + SMS alerts + UPI integration. A perfect first B2B product — paying customer on day 1." },
+  { cat: "SaaS", q: "Why do small gym owners have no affordable attendance and billing software?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Most gym SaaS in India is overpriced or overbuilt. A ₹499/month QR-scan attendance + renewal reminder tool would get adopted by thousands of independent gyms immediately." },
+  { cat: "SaaS", q: "Why can't local event organisers collect RSVPs and check attendance without expensive tools?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "College fests, kitty parties, local sports leagues all use WhatsApp. A free RSVP page + QR gate entry with optional paid ticketing is a trivial build with massive distribution." },
+  { cat: "SaaS", q: "Why do small retailers have no tool to track shop inventory across branches?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Multi-branch kirana and clothing stores track stock via phone calls. A basic multi-location inventory sync tool with WhatsApp alerts when stock runs low is a clear gap." },
+
+  // ---- FIX MY ITCH: FINTECH ----
+  { cat: "FinTech", q: "Why do chit fund groups still manage contributions and payouts in paper ledgers?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Chit funds are embedded in India's financial culture, especially South India. A digital ledger + payout scheduler + UPI collection layer has almost no competition and enormous trust-building upside." },
+  { cat: "FinTech", q: "Why can't freelancers send professional invoices and track payment status in India?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Most Indian freelancers send PDF invoices over WhatsApp and chase payments manually. A simple GST invoice builder with UPI payment link + automated reminder is a clear, buildable product." },
+  { cat: "FinTech", q: "Why do small vendors struggle reconciling UPI payments against orders?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Every chai stall gets 50+ UPI pings a day with no way to match them to orders. An SMS-parsing reconciliation app — pure software, no hardware — is a genuinely novel build." },
+
+  // ---- FIX MY ITCH: REAL ESTATE ----
+  { cat: "Real Estate", q: "Why is it so hard to find verified PG accommodation with honest reviews?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "NoBroker exists but doesn't solve PG trust specifically. A hyperlocal, photo-verified PG listing site for one city first — real photos, real reviews, no broker fees — is a winnable niche." },
+  { cat: "Real Estate", q: "Why do tenants and landlords have no simple way to document rent agreements?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Millions of informal rentals in India have zero paper trail. A rent agreement generator + monthly payment log with PDF export and Aadhaar e-sign integration is a clear, immediate need." },
+  { cat: "Real Estate", q: "Why can't renters check verified hazards like mold or pests before signing leases?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Top 10 on Fix My Itch. A verified property inspection checklist service that certifies units before renting — new concept, massive demand, zero existing competition in India." },
+
+  // ---- FIX MY ITCH: LOGISTICS ----
+  { cat: "Logistics", q: "Why do Tier 2 city senders struggle comparing courier rates across services?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "No one has built a working 'compare Delhivery vs DTDC vs India Post for this pincode and weight' tool. Pure aggregation, no operations needed — just API integrations." },
+  { cat: "Logistics", q: "Why can't people track LPG cylinder delivery after booking?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Everyone books via SMS/call but has zero ETA. An SMS-parsing + push notification layer on top of existing booking systems — no ops, no hardware. Pure software play." },
+  { cat: "Logistics", q: "Why do small e-commerce sellers manage returns completely manually?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Thousands of small D2C sellers on Instagram handle returns over WhatsApp DMs. A simple return request portal + automatic refund trigger via UPI is buildable in a weekend." },
+
+  // ---- FIX MY ITCH: EDTECH ----
+  { cat: "EdTech", q: "Why do JEE and NEET students lack a simple digital mistake journal?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Every topper swears by keeping a mistake notebook. A digital version — log wrong answers, tag weak concepts, get spaced repetition reminders — is an obvious gap nobody has nailed." },
+  { cat: "EdTech", q: "Why can't teachers create quick assessments without complex tools?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Google Forms exists but teachers want something that feels like an exam, auto-grades, and sends results to parents on WhatsApp. Dead simple product with massive distribution." },
+  { cat: "EdTech", q: "Why do STEM students face education loan anxiety from unclear cost information?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Top 10 on Fix My Itch. A loan calculator + comparison tool specifically for education loans in India — which bank, what rate, what collateral — is a simple information product with real impact." },
+
+  // ---- FIX MY ITCH: CONSUMER ----
+  { cat: "Consumer Services", q: "Why is getting clothes altered still a completely offline, opaque process?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Every neighbourhood has a darzi but finding a good one, quoting, and tracking status is chaos. A local tailor discovery + booking tool for one city has zero competition." },
+  { cat: "Consumer Services", q: "Why do salon customers have no way to book regular appointment slots?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Most independent salons still take walk-ins or calls. A lightweight booking page + automated WhatsApp reminders for individual salon owners (not aggregators) is underserved." },
+
+  // ---- FIX MY ITCH: TRANSPORT / AUTOMOTIVE ----
+  { cat: "Transportation", q: "Why can't first-time used car buyers verify car histories and future maintenance costs?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "Top 10 on Fix My Itch. A used car history report tool that pulls RC data, insurance history, and generates a maintenance cost estimate is a pure data play with no ops." },
+  { cat: "Transportation", q: "Why can't daily bus and auto commuters know real-time wait times?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "In most Indian cities, commuters have zero ETA data outside metro rail. A crowdsourced 'bus spotted' app for a single city is small, focused, and validatable fast." },
+
+  // ---- FIX MY ITCH: HEALTHCARE ----
+  { cat: "Healthcare", q: "Why is caring for aging parents across cities still fragmented and stressful?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Top 10 on Fix My Itch. Millions of urban professionals have elderly parents in another city. A care coordination platform — doctors, medicines, emergencies, daily check-ins — is a massive gap." },
+  { cat: "Healthcare", q: "Why is distinguishing sprains from fractures impossible without costly hospital visits?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Top 10. A symptom checker + teleconsult triage tool specifically for injury assessment could save millions of unnecessary ER visits. Pure software, regulated but buildable." },
+  { cat: "Healthcare", q: "Why can't anxious people find trustworthy non-prescription sleep solutions?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Top 10. Sleep anxiety is universal and growing. A curated, evidence-based guide to non-pharma sleep interventions — CBT-I techniques, sleep hygiene — is a content product with subscription potential." },
+
+  // ---- STARTUP INDIA IDEA BANK ----
+  { cat: "AgriTech", q: "Why do smallholder farmers have no way to check fair market prices before selling?", effort: "Low", comp: "Med", src: "Startup India", why: "Source: Startup India Idea Bank. Over 120M smallholder farmers in India sell produce below market value because they don't know what buyers are paying. A real-time mandi price aggregator via WhatsApp is proven, but hyperlocal versions are still missing in many regions." },
+  { cat: "AgriTech", q: "Why is post-harvest produce storage still inaccessible to small farmers?", effort: "Med", comp: "Low", src: "Startup India", why: "40% of produce is wasted before reaching markets due to lack of cold storage access. A marketplace connecting nearby cold storage facilities to farmers — bookable by the crate — is an infrastructure play with no existing solution." },
+  { cat: "AgriTech", q: "Why can't farmers get affordable soil health reports without waiting weeks?", effort: "Med", comp: "Low", src: "Startup India", why: "Soil testing exists but turnaround takes 3-4 weeks and costs too much. A rapid test kit distribution + digital results platform at village level is a direct government-backed opportunity." },
+  { cat: "AgriTech", q: "Why is farm equipment rental still handled through informal, unreliable channels?", effort: "Med", comp: "Low", src: "Startup India", why: "Most small farmers can't afford tractors but have no reliable rental marketplace. An equipment rental platform with GPS tracking and insurance is a clear operational gap — especially post-harvest season." },
+
+  // ---- FOOD WASTE / ENVIRONMENT (Startup India + Reddit) ----
+  { cat: "Environment", q: "Why is there no simple app to redistribute leftover food from events and restaurants?", effort: "Low", comp: "Low", src: "Startup India", why: "Source: Startup India Idea Bank. India wastes 68M+ tonnes of food annually. A zero-tech food redistribution coordinator — listing surplus food from caterers, events, hotels for NGO pickup — costs almost nothing to build." },
+  { cat: "Environment", q: "Why do apartment complexes have no digital system to manage dry and wet waste segregation?", effort: "Low", comp: "Low", src: "Reddit + Startup India", why: "Source: Reddit r/india + Startup India. Every housing society is struggling with waste rules. A simple app where residents log waste type, schedule kabadiwala pickups, and earn points for segregation compliance is a clean, impactful build." },
+  { cat: "Environment", q: "Why is e-waste collection from homes so fragmented and hard to schedule?", effort: "Low", comp: "Low", src: "Startup India", why: "India generates 1.75M tonnes of e-waste annually with only 43% formally recycled. A simple pickup scheduling app for old phones, chargers, and electronics — partnered with certified recyclers — requires no proprietary tech." },
+
+  // ---- YC RFS-INSPIRED (India-adaptable) ----
+  { cat: "SaaS", q: "Why can't small businesses automate compliance and audit tasks without hiring a CA?", effort: "Med", comp: "Low", src: "YC RFS", why: "Source: YC Spring 2025 RFS. India's MSME sector drowns in GST filing, TDS, and compliance tasks. An LLM-powered tool that reads your transactions and auto-prepares filings — adapted for Indian tax law — is directly inspired by YC's compliance automation thesis." },
+  { cat: "SaaS", q: "Why do solopreneurs and freelancers have no unified dashboard for income across UPI, invoices, and platforms?", effort: "Low", comp: "Low", src: "YC RFS + IndieHackers", why: "Source: IndieHackers + YC DocuSign 2.0 / personal finance threads. Millions of gig workers get income from Upwork, Instagram clients, and UPI. No single Indian tool shows total P&L. A simple aggregator with tax estimation is a pure software opportunity." },
+  { cat: "SaaS", q: "Why do government offices still process applications manually when AI can automate them?", effort: "High", comp: "Low", src: "YC RFS", why: "Source: YC Spring 2026 RFS — 'AI for Government'. India has a massive G2C digitization gap. Municipal corporations, panchayats, and district offices all handle applications on paper. This is hard to build and sell but sticky once landed — like Palantir for India's districts." },
+
+  // ---- REDDIT-VALIDATED ----
+  { cat: "Consumer Services", q: "Why is there no 'buy it for life' repair economy for Indians who want quality over replacement?", effort: "Med", comp: "Low", src: "Reddit", why: "Source: Reddit r/BuyItForLife trends. India is full of people who'd rather repair a good shoe, fan, or appliance than replace it. A repair network directory + skill marketplace for cobblers, electronics repairers, and tailors taps a countercultural but growing market." },
+  { cat: "Consumer Services", q: "Why do adult Indians have no structured way to find and make new friends in a new city?", effort: "Low", comp: "Low", src: "Reddit", why: "Source: Reddit r/india trending. This shows up constantly on Reddit. Indians relocating for work are deeply lonely. A structured 'adult friend matching' system based on hobbies and neighbourhood — not dating, not networking — has almost no Indian competitor." },
+  { cat: "FinTech", q: "Why do Indian gig workers and daily wage earners have no access to earned wage access before payday?", effort: "Med", comp: "Med", src: "Reddit + YC RFS", why: "Source: Reddit threads on gig worker struggles + YC financial inclusion thesis. Daily-wage workers often take high-interest loans to survive between paydays. An earned wage advance platform for verified gig workers (Swiggy, Zepto, etc.) is a direct financial inclusion play." },
+  { cat: "EdTech", q: "Why do people who drop out of formal education have no structured reentry pathway?", effort: "Med", comp: "Low", src: "Fix My Itch + Reddit", why: "Top 10 on Fix My Itch, validated on Reddit r/india. Millions of dropouts have no mentored pathway back to skilling or employment. A structured 6-week cohort model connecting dropouts to mentors and job placements is a social enterprise with real traction potential." },
+
+  // ---- INDIEGOV / INFRASTRUCTURE ----
+  { cat: "Healthcare", q: "Why do patients in Tier 2 cities have no way to find specialists without traveling to a metro?", effort: "Med", comp: "Med", src: "Startup India", why: "Source: Startup India Idea Bank. Rural India has 65% of the population but only 33% of doctors. A teleconsult matching platform specifically for specialist consultations — cardiology, dermatology, ortho — in regional languages is a direct gap." },
+  { cat: "AgriTech", q: "Why is weather-based crop insurance so hard to claim that most farmers never bother?", effort: "High", comp: "Low", src: "Startup India", why: "Source: Startup India Idea Bank. India has crop insurance schemes but claim processes are so complex that most farmers abandon them. An auto-claim assistant that uses satellite weather data and SMS to trigger claims is high complexity but high impact." },
+  { cat: "Environment", q: "Why is there no simple platform for housing societies to track and reduce their water usage?", effort: "Low", comp: "Low", src: "Startup India", why: "Source: Startup India + housing society Reddit threads. Most apartments have no idea how much water they waste. A dashboard for RWAs pulling data from water meters with leak alerts and usage benchmarking is a pure software play." },
+
+  // ---- FIX MY ITCH: CONSUMER SERVICES (directly from source HTML) ----
+  { cat: "Consumer Services", q: "How do parents find trustworthy evening childcare for short hours?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Every working parent in India knows this pain — the gap between school pickup and when they get home. A verified, on-demand 2-3 hour childcare booking service (not full-day daycare) is a real, unbuilt product." },
+  { cat: "Consumer Services", q: "Why can't households easily access digital proof for in-warranty product repairs?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Everyone has had a warranty claim denied because they lost the slip or service centre 'has no record'. A digital warranty wallet — store bills, track service history, generate claims — is a simple app with immediate daily utility." },
+  { cat: "Consumer Services", q: "Why do valet customers lack car parking visibility?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "You hand your keys to a valet at a restaurant or mall and have zero idea where your car is or when it'll arrive. A simple QR-based valet tracker — issued at drop-off, shows real-time status — is a tiny product that hotels and malls would pay for." },
+  { cat: "Consumer Services", q: "Why can't pet owners find trusted home-stay alternatives to boarding kennels?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Pet ownership is booming in India but boarding kennels are stressful for animals. A verified pet host network — regular families who host pets during travel — is an Airbnb model for pets that barely exists in India." },
+  { cat: "Consumer Services", q: "Why is there no reliable same-day personalized gifting for last-minute occasions?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "Everyone scrambles for last-minute birthday or anniversary gifts. A curated same-day gifting service — personalized hampers, experience vouchers, handwritten cards — with 4-hour delivery in one city is a focused, winnable niche." },
+  { cat: "Consumer Services", q: "Why do drivers circle markets for 20 minutes finding parking?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Parking chaos costs Indians millions of hours a year. A crowdsourced real-time parking availability map for a single busy market area — validated, then expanded — is a data product anyone can build with a small volunteer network." },
+  { cat: "Consumer Services", q: "Why is specialized care missing for silk, embroidery and designer clothing?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Expensive traditional Indian wear — Banarasi sarees, embroidered sherwanis — gets ruined by ordinary dry cleaners. A specialist care + storage service for heirloom and designer clothing is a premium niche with almost no competition." },
+  { cat: "Consumer Services", q: "Why do appliance technicians overcharge for parts and inspections?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "This is one of India's most universal frustrations. A price transparency tool that shows standard diagnostic and parts costs for common appliances — AC, fridge, washing machine — by city removes information asymmetry instantly." },
+  { cat: "Consumer Services", q: "Why do households lack emergency backup services when domestic help quits suddenly?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Every urban household dreads the 'maid quit' situation. An on-demand emergency domestic help platform — cook, cleaner, caretaker for 1-3 days — for immediate bookings is a gap Urban Company doesn't really solve." },
+  { cat: "Consumer Services", q: "Why can't citizens quickly find the right animal rescue help during emergencies?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "When someone spots an injured animal, they have no idea who to call — NGO, municipal body, vet helpline? A simple directory + one-tap SOS for animal rescue in each city is a zero-revenue, high-impact civic tech project perfect for a first build." },
+
+  // ---- FIX MY ITCH: E-COMMERCE (directly from source HTML) ----
+  { cat: "E-commerce", q: "Why do shoppers visit stores only to find items unavailable?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Real-time inventory visibility for physical retail — knowing before you go whether the item is in stock at a specific store. A simple WhatsApp bot or web widget that retailers can plug into their POS system is an unsexy but very buildable product." },
+  { cat: "E-commerce", q: "How can online platforms enable price negotiation and bulk discounts?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Indians culturally expect bargaining but e-commerce has removed it entirely. A 'make an offer' or group buying layer on top of existing product listings — where sellers opt in — would be highly adopted in fashion, electronics, and home goods." },
+  { cat: "E-commerce", q: "Why do quick-delivery apps send bruised fruits and vegetables?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Quality control for fresh produce in 10-minute delivery is a universal complaint. A produce grading + photo verification step in the picker workflow, or a crowdsourced quality rating per dark store, would meaningfully differentiate any grocery player." },
+  { cat: "E-commerce", q: "How do beauty buyers verify product authenticity on e-commerce?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Counterfeit beauty products on Meesho, Amazon, and Flipkart are a serious and growing problem. A barcode/QR scanner app that checks a product against a brand's authentic registry is a pure software play with zero ops and massive demand." },
+  { cat: "E-commerce", q: "Why do small online orders arrive in oversized wasteful packaging?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Packaging waste from e-commerce is a real pain point consumers notice daily. A packaging optimization SaaS for small D2C sellers — recommending the right box size based on product dimensions — is a boring, buildable tool with direct cost savings." },
+  { cat: "E-commerce", q: "Why can't working professionals return online purchases outside of business hours?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Return pickup windows of 9am-6pm lock out the entire working population. A return pickup scheduling tool with evening and weekend slots, white-labelled for D2C brands, solves a daily frustration with a simple calendar integration." },
+  { cat: "E-commerce", q: "Why do hidden shipping fees inflate affordable product prices?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "The gap between listed price and final checkout price is one of India's top e-commerce frustrations. A browser extension or comparison tool that shows true landed price including shipping, taxes, and fees across platforms is a direct consumer utility." },
+  { cat: "E-commerce", q: "Why do fashion products look different in reality?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "Color accuracy and fit mismatch drive India's massive fashion return rates. A product photography standard checker for small sellers, or an AR try-on tool for regional D2C brands, addresses a pain that every Meesho and Instagram seller's customers feel." },
+  { cat: "E-commerce", q: "Why can't large families get wholesale grocery pricing online?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Joint families buying in bulk — rice, atta, oil — pay retail prices with no discount pathway. A group buying aggregator for groceries where neighbourhoods or apartment complexes pool orders to unlock wholesale rates is an Annona/Kisan-style play nobody has cracked at scale." },
+  { cat: "E-commerce", q: "Why can't rural residents receive doorstep deliveries despite ordering online?", effort: "High", comp: "Low", src: "Fix My Itch", why: "Last-mile delivery to rural pincodes is one of India's biggest infrastructure gaps. A hub-and-spoke micro-delivery network using local entrepreneurs as last-mile agents — think Delhivery but for village-level delivery — is high complexity but enormous impact and government-backing potential." },
+
+  // ---- FIX MY ITCH: EDTECH (directly from source HTML) ----
+  { cat: "EdTech", q: "Why do fresh graduates lack practical coding skills despite strong academic performance?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "The gap between college CS curriculum and industry-ready skills is well-known but still unsolved for most graduates. A project-based upskilling platform that simulates real work — with actual code reviews, not MCQs — is a direct gap that bootcamps have only partially filled." },
+  { cat: "EdTech", q: "Why are college choices influenced by referral fees instead of student aptitude?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Education counsellors in India are largely commission-driven, steering students to whoever pays most. An independent, data-driven college matching tool with transparent methodology and no referral model is a trust product with real demand." },
+  { cat: "EdTech", q: "Why hasn't tutoring shifted from answer-giving to skill-building learning?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Most tutors teach to the exam, not to understanding. A tutor quality rating platform that specifically tracks 'does the student actually understand?' — through pre/post micro-tests — would shift incentives and help parents pick better tutors." },
+  { cat: "EdTech", q: "Why don't global learning platforms support high-quality regional language instruction?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Coursera, BYJU's, and Unacademy are all primarily Hindi or English. A vernacular-first course platform — starting with Tamil, Telugu, or Marathi — for professional and competitive exam content is a clear whitespace." },
+  { cat: "EdTech", q: "Why don't schools provide step-by-step kits for complex student assignments?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Science projects, geography models, history reports — Indian school students are assigned complex work with zero scaffolding. A subscription kit service that sends physical + digital project materials to students is an obvious, buildable consumer product." },
+  { cat: "EdTech", q: "Why do resumes fail ATS filters despite candidates being qualified for roles?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "India has tens of millions of job applicants who don't know ATS exists. A free resume scanner + optimizer specifically calibrated for Indian job portals (Naukri, LinkedIn India) is a high-distribution consumer tool." },
+  { cat: "EdTech", q: "Why are mock tests and analytics inaccessible to low-income exam candidates?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "UPSC, SSC, and banking exam aspirants from rural areas often can't afford quality mock platforms. A freemium test series with basic analytics — funded by premium features — is a social enterprise with enormous TAM." },
+  { cat: "EdTech", q: "Why is scholarship information fragmented and inaccessible to rural students?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Thousands of central and state government scholarships go unclaimed every year because students don't know they exist. A scholarship finder app — searchable by caste, income, course, state — is a simple information product with zero ops and real social impact." },
+  { cat: "EdTech", q: "Why must students commit to expensive annual subscriptions before testing exam platforms?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "The pay-first, trust-us model of Indian EdTech platforms has burned too many students. A pay-per-test or trial-first model for competitive exam prep is both fairer and a genuine differentiator in a crowded market." },
+
+  // ---- FIX MY ITCH: PAYMENT ISSUES (directly from source HTML) ----
+  { cat: "Payment Issues", q: "Why isn't subscription pause logic built into auto-debit infrastructure?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Anyone who's tried to pause a subscription in India knows the pain — you can only cancel, not pause. A subscription management layer that sits between users and their UPI autopay mandates, enabling pause/resume, is pure infrastructure with no Indian equivalent." },
+  { cat: "Payment Issues", q: "Why can't users redeem credit card reward points easily?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "India has hundreds of credit card variants, each with different reward programs and redemption rules that are deliberately opaque. A unified reward point tracker and redemption optimizer across all major Indian cards is a genuine consumer utility." },
+  { cat: "Payment Issues", q: "Why do payment apps have confusing cashback terms?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Every UPI app and credit card has cashback offers with fine print that makes them effectively worthless for most users. A plain-language cashback explainer and deal comparison tool is a simple content product that would get massive organic traffic." },
+  { cat: "Payment Issues", q: "Why do apartment maintenance payments lack itemized breakdowns?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Housing society maintenance bills in India are typically a single opaque number. A transparent billing tool for RWAs — itemized, with photos of work done, digital receipts — would be adopted by any apartment complex that cares about resident trust." },
+  { cat: "Payment Issues", q: "How do users reconcile bank statement transactions monthly?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Most Indians receive PDF bank statements they can't easily parse. A statement parser that categorizes transactions, flags unknowns, and generates a monthly spend summary — via WhatsApp or SMS — is a tiny product with massive daily utility." },
+  { cat: "Payment Issues", q: "Why is reward visibility missing across UPI and wallet ecosystems?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Users have cashback sitting in PhonePe, Paytm, Google Pay, and credit cards simultaneously but no single place to see it all. A reward aggregator dashboard is a simple read-only app that would instantly attract users." },
+  { cat: "Payment Issues", q: "Why is foreign transaction pricing still confusing for consumers?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "The actual cost of using an Indian card abroad — between forex markup, conversion fees, and GST — is genuinely hard to predict. A real-time foreign transaction cost calculator per card is a simple, shareable, SEO-friendly tool." },
+  { cat: "Payment Issues", q: "How do users manage multiple payment app wallets?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "The average Indian has PhonePe, GPay, Paytm, and possibly Amazon Pay. A unified wallet dashboard that shows all balances and recent transactions in one view is a technically simple read-app with no Indian equivalent today." },
+
+  // ---- FIX MY ITCH: FINTECH (additional, from source HTML) ----
+  { cat: "FinTech", q: "Why don't people understand the insurance policies they buy?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Insurance policy documents in India are notoriously unreadable. A plain-language policy explainer — upload your PDF, get a human-readable summary of what's covered and what's not — is a simple AI app that solves a universal pain." },
+  { cat: "FinTech", q: "Why do families lose track of wedding gift money?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Indian weddings involve hundreds of cash and UPI gifts with zero systematic tracking. A wedding gift ledger app — who gave how much, thank-you status, return gift tracking — is a seasonal product with very high conversion at wedding season." },
+  { cat: "FinTech", q: "Why can't heirs access bank accounts easily after a death?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Inheriting bank accounts and financial assets in India involves nightmarish paperwork. A digital inheritance preparation tool — store nominee details, account list, will basics, guide family through the process — is a high-trust product with zero competition." },
+  { cat: "FinTech", q: "Why do migrant workers lose money on remittances?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "India has 450M+ internal migrants sending money home, most using informal channels with high fees. A verified low-cost remittance tool specifically for internal India transfers — with family tracking features — is a financial inclusion play with no well-known solution." },
+  { cat: "FinTech", q: "Why does investing feel intimidating to ordinary people?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Groww and Zerodha exist but still feel complex to first-time investors. A radically simplified 'first investment' product — one SIP, one fund, WhatsApp onboarding — targeting Indians who've never invested is still an open product gap." },
+  { cat: "FinTech", q: "Why do people struggle to track where their money goes each month?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Personal finance tracking exists (YNAB, Fi Money) but SMS/UPI-based auto-categorization for the mass Indian market is still underdone. A WhatsApp-native expense tracker that auto-reads SMS transaction alerts and sends a weekly digest is genuinely buildable and needed." },
+
+  // ---- FIX MY ITCH: REAL ESTATE (additional, from source HTML doc 6) ----
+  { cat: "Real Estate", q: "Why don't homebuyers have standardized neighborhood quality data reports?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "When buying a flat in India, there's no equivalent of a Walk Score or neighborhood safety rating. A hyperlocal neighborhood report — noise levels, flooding history, water quality, builder reputation — is a pure data product that agents and buyers would both pay for." },
+  { cat: "Real Estate", q: "Why don't apartments use QR gates for visitor parking management?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Most gated societies still use paper logbooks for visitor vehicles. A QR-based visitor parking system — generate a code, scan at gate, time-limited access — is a simple SaaS tool with an obvious RWA sales motion." },
+  { cat: "Real Estate", q: "Why don't apartments have smart water sub-meters?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Most apartments in India bill water as a flat shared cost, so heavy users subsidized by light users. IoT water sub-meters per flat, with a monthly usage dashboard for the RWA, is a hardware+SaaS bundle that would sell itself in any society with a water scarcity problem." },
+  { cat: "Real Estate", q: "Why are half of rental listings fake broker clickbait?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "Ghost listings on 99acres and MagicBricks are India's most complained-about real estate problem. A verified rental listing platform — where landlords post directly, with Aadhaar-verified profiles and no broker intermediation — is a trust product that renters would actively seek out." },
+  { cat: "Real Estate", q: "How do buyers discover dampness after moving into homes?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Pre-purchase home inspection is essentially non-existent in India unlike the US. A standardized home inspection service — certified inspectors, digital report, photo evidence — for resale flats is a professional services product with zero organized competition." },
+  { cat: "Real Estate", q: "Why can't NRIs remotely secure vacant properties with real-time monitoring and alerts?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "There are 32M+ NRIs with property in India that sits vacant and at risk of encroachment. A property monitoring service — combining IoT sensors, caretaker network, and a monthly report — is a premium subscription product with a high-trust, high-willingness-to-pay customer segment." },
+  { cat: "Real Estate", q: "How do property ads lie about commute times?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "Builders routinely advertise '20 minutes from Hitech City' when the real commute is 50 minutes in traffic. A commute time verification tool that shows real-time Google Maps commute at peak hours for any listed property address is a simple browser extension or listing add-on with enormous SEO potential." },
+
+  // ---- FIX MY ITCH: SaaS ----
+  { cat: "SaaS", q: "Why are CRM systems too complex for 3-person businesses?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Salesforce and Zoho are built for enterprise. A dead-simple CRM for a 3-person consultancy or freelancer — contacts, notes, follow-up reminders, WhatsApp integration — is a ₹500/month product that would sell itself through word of mouth among SMEs." },
+  { cat: "SaaS", q: "How can companies eliminate unused SaaS subscriptions efficiently?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Indian SMEs are drowning in forgotten Canva Pro, Notion, and Slack subscriptions. A SaaS spend auditor that connects to corporate cards and emails, identifies zombie subscriptions, and quantifies waste is an ROI-positive sell with a 2-minute payback pitch." },
+  { cat: "SaaS", q: "Why can't shop owners create websites without coding knowledge?", effort: "Low", comp: "High", src: "Fix My Itch", why: "Despite Wix and Squarespace, most Indian kirana and service shop owners still have no web presence. A WhatsApp-native website builder — type your shop details in Hindi or English, get a Google-indexed page in 5 minutes — would serve a market that Western builders ignore." },
+  { cat: "SaaS", q: "How can data flow seamlessly between Excel, CRM, and invoicing systems?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "Most Indian SME operations live in three places: a WhatsApp group, an Excel sheet, and a Tally file that never talk to each other. A lightweight data sync layer between Tally, Excel, and popular CRMs is a plumbing product with massive enterprise SME demand." },
+  { cat: "SaaS", q: "Why do meetings waste 4 hours daily instead of summaries?", effort: "Low", comp: "High", src: "Fix My Itch", why: "Indian corporate culture runs on meetings with no agendas or follow-ups. An AI meeting summarizer that works with Google Meet and Zoom, generates action items automatically, and integrates with WhatsApp for follow-up nudges is a clear productivity win." },
+  { cat: "SaaS", q: "How do small teams struggle with manual payroll calculations?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Most small businesses in India still calculate payroll in Excel with manual PF/ESI deductions. A sub-₹1000/month payroll tool that handles compliance calculations, generates payslips, and files PF/ESI returns is a massive underserved market." },
+  { cat: "SaaS", q: "How can kirana stores predict restocking needs using past sales data?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Kirana owners restock based on gut feel, leading to both stockouts and overstocking. A simple inventory prediction tool — connected to a billing app, learns from 3 months of sales, sends a weekly reorder list via WhatsApp — would have massive adoption in Tier 2+ cities." },
+  { cat: "SaaS", q: "Is there a way for businesses to collect quick customer feedback beyond surveys?", effort: "Low", comp: "Med", src: "Fix My Itch", why: "Survey fatigue is real. A QR-code-based instant feedback tool for restaurants, clinics, and retail shops — tap 1–5 stars, optional comment, 10 seconds — that aggregates into a real-time dashboard and triggers alerts for low scores is a dead-simple SaaS." },
+  { cat: "SaaS", q: "How can affordable cybersecurity checks be made accessible to small businesses?", effort: "Med", comp: "Med", src: "Fix My Itch", why: "Most Indian SMEs have no cyber hygiene whatsoever — no 2FA, default passwords, no backups. A monthly cybersecurity health check service — automated scan, simple traffic-light report, remediation steps — priced at ₹2000/month is a product with no real competition." },
+  { cat: "SaaS", q: "How can small brands optimize digital ads within limited budgets?", effort: "Med", comp: "High", src: "Fix My Itch", why: "D2C brands spending ₹50k/month on Meta ads have no idea if their money is working. An AI ad optimization layer — connects to Meta/Google, identifies worst-performing spend, suggests copy changes — positioned as a fractional media buyer for small brands is a clear gap." },
+
+  // ---- FIX MY ITCH: OTHER (Urban Infrastructure / Environment) ----
+  { cat: "Environment", q: "Why can't citizens verify whether segregated waste is actually recycled?", effort: "Low", comp: "Low", src: "Fix My Itch", why: "The segregation theater in Indian apartments is well-documented — residents separate waste, BMC mixes it back together. A civic transparency app that tracks the waste chain with QR codes on bins and photo evidence from collection points would become viral in any RWA that tries it." },
+  { cat: "Environment", q: "Why don't smart water systems detect underground leaks automatically?", effort: "High", comp: "Low", src: "Fix My Itch", why: "India loses 40–60% of municipal water to distribution leaks. IoT-enabled pressure sensors on municipal pipelines that detect anomalies and alert JJM/BMC in real time is a GovTech product with a clear procurement path under Jal Jeevan Mission." },
+  { cat: "Environment", q: "Why doesn't on-demand arborist tech exist for emergency tree risk mitigation?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Every monsoon, Indian cities see dozens of tree fall casualties on roads and in societies. A certified arborist dispatch app — like UrbanClap but for tree inspection and pruning — would sell to RWAs, municipalities, and highway agencies with near-zero existing competition." },
+  { cat: "Environment", q: "Why can't households schedule doorstep e-waste pickup with instant rewards?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "E-waste is one of India's fastest-growing waste streams, yet collection infrastructure barely exists. A doorstep e-waste pickup app — schedule pickup, get instant cashback or credits — that aggregates supply for registered recyclers is a circular economy play with growing EPR regulation tailwind." },
+  { cat: "Environment", q: "How do societies manage monsoon waterlogging prevention?", effort: "Med", comp: "Low", src: "Fix My Itch", why: "Indian housing societies spend lakhs on waterproofing and drainage repair after every monsoon, mostly reactively. A pre-monsoon drainage audit service for RWAs — assessment, preventive repairs, certified report — is a seasonal B2B services play with predictable annual recurring revenue." },
+
+  // ---- GLOBAL: HEALTHCARE ----
+  { cat: "Healthtech", q: "Why do patients in the US spend hours on hold just to book a doctor's appointment?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "Phone-based scheduling is still the default for most US primary care practices. An AI phone agent that handles appointment booking, rescheduling, and insurance verification 24/7 would eliminate a universal patient frustration with near-zero ops overhead." },
+  { cat: "Healthtech", q: "Why can't patients easily get their medical records when switching doctors?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "Medical record portability is broken everywhere — fax machines, PDF attachments, inconsistent EHR formats. A patient-controlled health record wallet that aggregates records from any provider and shares them in seconds is a real product with growing regulatory tailwinds in FHIR/HIPAA-compliant APIs." },
+  { cat: "Healthtech", q: "Why do rural clinics in Africa still manage patients on paper registers?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "Millions of clinic visits across sub-Saharan Africa go unrecorded digitally, making follow-up care, disease surveillance, and drug procurement nearly impossible. A lightweight offline-first clinic management app — works on a ₹5000 Android tablet with no reliable internet — is a massive GovTech/NGO play." },
+  { cat: "Healthtech", q: "How do caregivers of elderly parents track medication compliance across distances?", effort: "Low", comp: "Low", src: "Global / IH", why: "Adult children managing aging parents remotely have no reliable way to confirm medications were taken. A smart pill dispenser with WhatsApp/SMS alerts — simpler and cheaper than existing solutions — is a high-LTV consumer product in aging markets like Japan, Germany, and the US." },
+  { cat: "Healthtech", q: "Why is mental health therapy still inaccessible to most people globally due to cost?", effort: "Low", comp: "High", src: "Global / YC RFS", why: "A 50-minute therapy session costs $150-300 in the US, putting consistent mental health care out of reach for most. AI-assisted therapy tools that support licensed therapists — session prep, between-session exercises, progress tracking — can extend therapist capacity 3-5x without replacing human care." },
+
+  // ---- GLOBAL: FINTECH ----
+  { cat: "FinTech", q: "Why do freelancers in developing countries lose 5-10% of every payment to international transfer fees?", effort: "Med", comp: "High", src: "Global / YC RFS", why: "A freelancer in Nigeria or Bangladesh getting paid from the US through PayPal or Wise loses a meaningful percentage on every transaction. A payment rail optimized for freelancer-to-business flows in specific corridors — with local payout options and transparent FX — is a massive underserved market." },
+  { cat: "FinTech", q: "Why can't small restaurants and retailers in Southeast Asia access working capital easily?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "Informal small businesses across SEA and Africa are locked out of traditional credit because they lack formal financial history. Revenue-based lending using POS data, delivery app sales, or mobile money flows as underwriting signals is a proven model (Paidy, Kredivo) with huge whitespace remaining." },
+  { cat: "FinTech", q: "Why is expense reporting still a manual, receipt-photographing nightmare for employees?", effort: "Low", comp: "High", src: "Global / IH", why: "Ramp and Brex have solved this for US tech companies, but the mid-market and international SME segment is massively underserved. A corporate card + auto-categorization product for $1M-$20M revenue companies outside the US is a clear gap, especially in LATAM, SEA, and MENA." },
+  { cat: "FinTech", q: "Why do gig workers have no access to earned-wage access between paydays?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "A delivery driver or domestic worker who finishes a shift on Tuesday shouldn't have to wait until Friday to access that money. Earned wage access — draw against already-worked hours — is growing fast in the US (DailyPay) but barely exists in most of Asia, Africa, and LATAM." },
+
+  // ---- GLOBAL: B2B / SAAS ----
+  { cat: "B2B Services", q: "Why do small construction companies still manage projects with WhatsApp and spreadsheets?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "Construction project management is a $1T+ industry where the average subcontractor still tracks jobs in WhatsApp threads and Excel. A mobile-first job management tool for contractors — estimates, job cards, material lists, invoicing — priced at $50/month is a distribution-via-trade-networks play." },
+  { cat: "B2B Services", q: "Why can't law firms in emerging markets offer affordable document automation to small businesses?", effort: "Med", comp: "Low", src: "Global / IH", why: "A small business in Kenya or Indonesia needs an NDA, employment contract, or supplier agreement but can't afford a lawyer. A jurisdiction-aware legal document generator — 20 common document types, local law templates, PDF output — priced at $10/month per user would serve millions of formal SMEs." },
+  { cat: "B2B Services", q: "Why is commercial kitchen equipment maintenance still handled through emergency calls after breakdown?", effort: "Low", comp: "Low", src: "Global / IH", why: "Restaurant equipment failures cost an average $1700 per incident in lost revenue. A preventive maintenance subscription for commercial kitchen equipment — IoT sensors on compressors and ovens, scheduled service calls before failure — is a recurring revenue model with a defensible data moat." },
+  { cat: "SaaS", q: "Why do local governments still accept permit applications on paper or broken PDFs?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "Building permits, business licenses, and zoning applications in most cities worldwide are still paper-based or on 1990s-era government portals. A GovTech SaaS that modernizes one permit workflow at a time — sold to municipalities on a SaaS contract — is a sticky, low-churn product with a clear buyer." },
+  { cat: "SaaS", q: "Why is recruiting for blue-collar and frontline workers still done through paper applications?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "Indeed and LinkedIn are built for white-collar workers. Warehouse operators, factory managers, and logistics companies hiring hundreds of frontline workers need bulk screening, WhatsApp-native applications, and attendance tracking integrations — a massively underserved segment globally." },
+
+  // ---- GLOBAL: CLIMATE / ENVIRONMENT ----
+  { cat: "Environment", q: "Why don't small farmers in Africa and South Asia have access to affordable crop insurance?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "A single bad monsoon or drought can wipe out a smallholder's entire livelihood, yet traditional crop insurance requires in-person assessment and is too expensive to administer at small scale. Index-based parametric insurance — triggered by satellite rainfall data, no claims process — is proven in Kenya (M-PESA+Acre) but nowhere near mainstream." },
+  { cat: "Environment", q: "Why is solar panel maintenance reactive rather than predictive for commercial installations?", effort: "Med", comp: "Low", src: "Global / IH", why: "Commercial rooftop solar in India, MENA, and Southeast Asia is growing fast, but O&M is still reactive — panels underperform for months before anyone notices. An IoT monitoring layer that detects soiling, shading, and degradation anomalies and dispatches cleaning crews proactively is a clear upsell on every installation." },
+  { cat: "Environment", q: "Why can't households easily track and reduce their personal carbon footprint?", effort: "Low", comp: "High", src: "Global / IH", why: "Carbon tracking apps exist but require too much manual input to stick. A passive carbon footprint tracker that pulls from bank transactions, travel bookings, and utility bills — categorizes automatically, suggests specific actions — is a consumer product waiting for a behavioral design breakthrough." },
+
+  // ---- GLOBAL: EDTECH ----
+  { cat: "EdTech", q: "Why do workers in manufacturing and logistics lack access to micro-credentials for upskilling?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "Factory workers in Vietnam, Bangladesh, and Mexico are being displaced by automation faster than retraining programs can scale. A mobile-first micro-credential platform for manufacturing skills — forklift certification, quality control, basic PLC programming — delivered in 15-minute modules in local languages is a massive B2B2C opportunity." },
+  { cat: "EdTech", q: "Why is tutoring for students in rural areas limited to whoever lives nearby?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "A student in rural Iowa, rural India, or rural Nigeria has dramatically worse access to tutoring than their urban peers. A live 1:1 tutoring marketplace that specifically recruits and trains tutors in underrepresented geographies — and prices at what rural families can afford — is a social impact play with real unit economics." },
+  { cat: "EdTech", q: "Why do trade skills like plumbing, welding, and electrical work have no standardized online learning path?", effort: "Med", comp: "Low", src: "Global / IH", why: "There is no Coursera equivalent for trades. A structured video curriculum for trade apprentices — theory + simulation + real-world project checklists — accredited by trade associations could supply a pipeline of skilled workers to a chronic global shortage while building a B2B2C distribution through trade schools." },
+
+  // ---- GLOBAL: CONSUMER / MARKETPLACE ----
+  { cat: "Consumer Services", q: "Why is finding a trustworthy local handyman or contractor still word-of-mouth in most of the world?", effort: "Med", comp: "High", src: "Global / YC RFS", why: "Angi and TaskRabbit have cracked this in the US but 95% of the world — including most of Europe, LATAM, Africa, and SEA — has no equivalent. A vetted home services marketplace built around trust signals (video portfolio, job completion ratings, background checks) for any major city outside the US is a replicable playbook." },
+  { cat: "Consumer Services", q: "Why is wedding planning still a fragmented, vendor-by-vendor manual process?", effort: "Low", comp: "Med", src: "Global / IH", why: "Couples still discover vendors through Instagram, negotiate over WhatsApp, and track everything in Google Sheets. A wedding OS — vendor discovery, contract management, payment milestones, guest management, day-of timeline — that replaces the folder of printouts is a high-LTV consumer product in every culture where weddings are a big deal." },
+  { cat: "Consumer Services", q: "Why can't pet owners easily find verified, insured pet sitters rather than Facebook groups?", effort: "Low", comp: "Med", src: "Global / IH", why: "Rover has done this in the US and parts of Europe, but most countries still rely on Facebook groups for pet sitting. A Rover clone in any major Asian, LATAM, or African city is straightforward execution with a network-effects moat once critical mass is reached." },
+  { cat: "Consumer Services", q: "Why do expats and immigrants struggle to navigate local bureaucracy without a local fixer?", effort: "Low", comp: "Low", src: "Global / IH", why: "Opening a bank account, getting a local SIM, finding housing, registering for health insurance — every country has a bureaucratic maze that locals navigate by instinct but newcomers find bewildering. A city-specific digital guide + community + concierge service for new arrivals is a high-retention subscription with word-of-mouth distribution built in." },
+
+  // ---- GLOBAL: LOGISTICS / SUPPLY CHAIN ----
+  { cat: "Logistics", q: "Why do small cross-border sellers in developing countries face opaque customs and import duties?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "A Shopify merchant in the Philippines selling to the EU or US has no easy way to calculate landed cost, file customs documents, or track where a package is stuck. A customs intelligence layer for SME cross-border commerce — HS code classification, duty calculation, document automation — is a high-value B2B product in any developing-country export corridor." },
+  { cat: "Logistics", q: "Why is cold chain logistics for fresh food in most developing countries still unreliable?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "30-50% of fresh produce in India, sub-Saharan Africa, and Southeast Asia spoils before it reaches consumers due to broken cold chain infrastructure. IoT temperature monitoring for refrigerated trucks and cold storage — with alerts and chain-of-custody logging — is a food safety compliance product with both B2B and government buyers." },
+
+  // ---- GLOBAL: AGRITECH ----
+  { cat: "AgriTech", q: "Why do smallholder farmers globally have no visibility into fair market prices before selling?", effort: "Low", comp: "Low", src: "Global / YC RFS", why: "A farmer arriving at a mandi or local market has no idea if today's price is fair or artificially depressed by middlemen. A real-time commodity price app — pulling from government APIs, exchange data, and crowdsourced reports — in local languages for major crops is a free consumer product that monetizes through B2B data sales." },
+  { cat: "AgriTech", q: "Why can't small farms easily access high-quality seeds and fertilizer without traveling to a city?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "Input supply for smallholder farmers in Africa and South Asia is dominated by informal local dealers with inconsistent quality and no credit. A B2B2C agri-input marketplace that aggregates genuine supply, offers buy-now-pay-at-harvest credit, and delivers to the last mile is a model that works (DeHaat, Twiga Foods) but has massive whitespace left." },
+
+  // ---- GLOBAL BATCH 2: FUTURE OF WORK ----
+  { cat: "SaaS", q: "Why do remote teams have no good way to replicate the spontaneous hallway conversation?", effort: "Low", comp: "High", src: "Global / HN", why: "Slack and Zoom killed the serendipitous collision that drives innovation in offices. A virtual office layer that creates ambient presence — see who's around, drop into a quick audio huddle, track focus time — is a product many remote-first companies desperately want but nothing has nailed yet." },
+  { cat: "SaaS", q: "Why is onboarding a new employee still a 47-tab spreadsheet and a prayer?", effort: "Low", comp: "Med", src: "Global / IH", why: "Most companies onboard with a Google Doc checklist, a flood of Slack messages, and prayer. A structured employee onboarding OS — automated task sequences, buddy matching, 30/60/90 day check-ins, integration with HR tools — is a clear gap for the 50-500 employee company." },
+  { cat: "SaaS", q: "Why do freelancers lose 20% of billable time chasing invoices and late payments?", effort: "Low", comp: "Med", src: "Global / IH", why: "Late payment is the single biggest financial stressor for freelancers globally. An invoice financing tool that advances 80% of a freelance invoice immediately and collects from the client later — no credit check, automated — is a product with obvious PMF across every freelancer market." },
+  { cat: "SaaS", q: "Why can't a solopreneur get a single dashboard showing all their revenue, expenses, and tax liability?", effort: "Low", comp: "Med", src: "Global / IH", why: "A freelancer juggling Stripe, PayPal, Wise, and a bank account has no unified financial picture. A solopreneur finance OS — connects all income sources, auto-categorizes expenses, estimates quarterly tax, exports to accountant — is Pilot.com for the one-person business." },
+  { cat: "B2B Services", q: "Why do staffing agencies still match candidates to jobs using Excel and gut feel?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "The global staffing industry is $650B but most agencies below enterprise scale still match candidates manually. An AI matching layer for staffing agencies — plugs into their existing ATS, learns from placement outcomes, surfaces ranked candidates in seconds — is a B2B SaaS with high retention once embedded." },
+  { cat: "SaaS", q: "Why is there no good tool for managing a contractor workforce the way you manage employees?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "Companies using 10-50 contractors have no structured way to track deliverables, payments, compliance, and performance. A contractor management platform — onboarding, contracts, milestones, payments, 1099 generation — for the mid-market is a clear gap between Upwork and enterprise HRIS systems." },
+
+  // ---- GLOBAL BATCH 2: HEALTHCARE ----
+  { cat: "Healthtech", q: "Why do dentists in most countries still use paper charts and appointment books?", effort: "Low", comp: "Med", src: "Global / IH", why: "Dental practices are one of the most digitally underserved healthcare segments globally. A mobile-first dental practice management tool — appointments, patient records, treatment plans, billing — priced at $99/month is a vertical SaaS with a clear distribution path through dental supply reps." },
+  { cat: "Healthtech", q: "Why can't a patient in a rural area get a specialist opinion without a 6-hour bus ride?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "Teleconsultation exists but adoption is low because the UX is terrible and doctors aren't incentivized. An async telemedicine platform where patients submit a photo/video + history and get a specialist response within 24 hours — like email for medicine — would unlock specialist access for 500M+ underserved patients globally." },
+  { cat: "Healthtech", q: "Why is clinical trial recruitment still done through flyers at hospitals and cold calls?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "Drug companies spend $150M on average to run a Phase 3 trial, and 30% of delays come from slow enrollment. A patient-matching platform that connects trial sponsors with pre-consented patient communities — using EHR data, wearable data, and patient advocacy groups — could cut enrollment time in half." },
+  { cat: "Healthtech", q: "Why do hospitals lose millions annually to preventable readmissions from poor post-discharge follow-up?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "Patients discharged after surgery or hospitalization frequently skip follow-ups and end up readmitted. An automated post-discharge care program — daily SMS check-ins, medication reminders, vital sign monitoring via phone camera — reduces readmissions and is directly reimbursed by payers in the US and EU." },
+  { cat: "Healthtech", q: "Why is there no standardized digital health passport that works across countries?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "A traveler, expat, or refugee carrying their health history across borders faces a documentation nightmare. A patient-controlled, standards-based digital health record that works across jurisdictions — vaccination history, chronic conditions, allergies — is increasingly mandated by regulation and has no clean consumer-facing solution yet." },
+  { cat: "Healthtech", q: "Why do physiotherapists have no good remote monitoring tool between in-clinic sessions?", effort: "Low", comp: "Low", src: "Global / IH", why: "A physio patient doing home exercises for 6 weeks between sessions has no accountability and the physio has no visibility. A motion-capture app using the phone camera that tracks exercise form, counts reps, and sends progress reports to the physio is a product that would dramatically improve outcomes and justify premium pricing." },
+
+  // ---- GLOBAL BATCH 2: CLIMATE / ENERGY ----
+  { cat: "Environment", q: "Why do building owners in Europe have no easy way to assess and finance energy retrofits?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "EU buildings account for 40% of energy consumption, and retrofitting them is EU policy — but most building owners don't know where to start or how to finance it. An energy retrofit marketplace — audit, contractor matching, green loan origination, subsidy navigation — is a climate-positive product with government tailwind and enormous TAM." },
+  { cat: "Environment", q: "Why is food waste in restaurant supply chains still measured manually with clipboards?", effort: "Low", comp: "Low", src: "Global / IH", why: "Restaurant chains waste 4-10% of food purchased due to poor demand forecasting and ordering habits. An AI demand forecasting tool for restaurant groups — uses POS data, weather, local events, and seasonality to generate daily prep and order recommendations — pays for itself in the first month." },
+  { cat: "Environment", q: "Why can't a small business easily buy verified carbon offsets it can actually trust?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "The voluntary carbon market is rife with junk offsets and greenwashing. A marketplace for verified, satellite-monitored carbon credits — with real-time proof of additionality and permanence — that small businesses can buy starting at $50 is a trust infrastructure play in a $50B growing market." },
+  { cat: "Environment", q: "Why do cities have no good tool to track and optimize their municipal fleet emissions in real time?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "Municipal governments are under net-zero mandates but their fleet managers have no visibility into real-time emissions, idle time, or route efficiency. A fleet emissions dashboard that integrates with existing telematics systems and generates regulatory compliance reports is a clear GovTech SaaS sale." },
+  { cat: "AgriTech", q: "Why do fishermen in coastal developing countries have no way to find where the fish are?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "Small-scale fishermen in India, Indonesia, and West Africa waste 30-40% of their fuel searching for fish. A satellite-based fishing zone advisory app — using sea surface temperature, chlorophyll data, and historical catch patterns — delivered via basic smartphone is proven (Skyfish, SFF) but has massive untapped geographic coverage." },
+  { cat: "AgriTech", q: "Why is soil testing for smallholder farmers still expensive, slow, and lab-dependent?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "A farmer needs to wait 2-4 weeks and pay $30-50 for a soil test that tells them what to fertilize. A low-cost portable soil sensor — NPK, pH, moisture — that syncs to a phone and gives instant fertilization recommendations could be distributed through agri-input shops at <$50 per device." },
+
+  // ---- GLOBAL BATCH 2: EDUCATION ----
+  { cat: "EdTech", q: "Why do university students globally graduate with no practical job skills despite years of education?", effort: "Med", comp: "High", src: "Global / YC RFS", why: "The gap between what universities teach and what employers need has never been wider. A skills bootcamp layer built on top of university curricula — project-based, employer-validated credentials, job guarantee — is a wedge that Lambda School, Springboard, and others have proven, with massive runway remaining in non-US markets." },
+  { cat: "EdTech", q: "Why is language learning still dominated by Duolingo gamification rather than real conversation practice?", effort: "Low", comp: "High", src: "Global / IH", why: "Duolingo teaches vocabulary but not speaking. An AI conversation partner that simulates real-world scenarios in a target language — ordering food, job interviews, medical appointments — with pronunciation feedback and vocabulary building in context is a product that millions of language learners would pay for." },
+  { cat: "EdTech", q: "Why do K-12 teachers spend 40% of their time on administrative tasks instead of teaching?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "Grading, lesson planning, parent communication, attendance tracking — teachers are drowning in admin. An AI teacher assistant that auto-grades short answers, generates differentiated lesson plans, drafts parent emails, and fills in report cards based on running notes would be the highest-ROI tool in education." },
+  { cat: "EdTech", q: "Why is vocational training in developing countries still classroom-only with no simulation component?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "An electrician trainee in Nigeria or a welder in Bangladesh learns theory in a classroom but gets minimal hands-on reps before working unsupervised on real infrastructure. Low-cost VR simulation training — delivered on a phone in a basic headset — for high-risk trades would dramatically improve safety and competence." },
+
+  // ---- GLOBAL BATCH 2: FINTECH ----
+  { cat: "FinTech", q: "Why do diaspora communities still pay 8-12% to remit money home through Western Union?", effort: "Med", comp: "High", src: "Global / YC RFS", why: "The $800B global remittance market is still dominated by high-fee incumbents in many corridors. A mobile-first remittance product for specific high-volume corridors — UAE to Philippines, UK to Ghana, US to El Salvador — that uses local payment rails and offers sub-2% fees is a proven playbook (Wise, Remitly) with many corridors still untouched." },
+  { cat: "FinTech", q: "Why do small retailers in Africa and Southeast Asia still operate entirely in cash with no digital record?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "A market trader in Lagos or a street vendor in Jakarta transacting entirely in cash has no financial history, no access to credit, and no protection against theft. A WhatsApp-based bookkeeping tool — type 'sold 3 bags of rice for 5000 naira' — that builds a financial record over time and unlocks micro-credit is a transformative and monetizable product." },
+  { cat: "FinTech", q: "Why is insurance penetration below 3% in most of Africa and South Asia?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "Trust, distribution, and product complexity are the three killers of insurance in emerging markets. A micro-insurance product distributed through airtime top-up — $1/month for accidental death cover, claims paid via mobile money — with a dead-simple WhatsApp claims process could reach hundreds of millions of uninsured people." },
+  { cat: "FinTech", q: "Why can't a small business owner get a real-time view of whether they're actually profitable?", effort: "Low", comp: "Med", src: "Global / IH", why: "Most small business owners confuse cash in bank with profit. A real-time P&L tool for SMEs — connects to bank accounts and invoicing, auto-categorizes, shows runway and margin in plain language, flags problems — is Wave Accounting but actually useful." },
+  { cat: "FinTech", q: "Why do crypto users in developing countries have no good fiat on-ramp that actually works?", effort: "Med", comp: "High", src: "Global / YC RFS", why: "Buying crypto in Nigeria, Argentina, or Vietnam involves janky P2P markets, unreliable exchanges, and constant KYC friction. A local fiat on-ramp for specific high-demand countries — mobile money in, stablecoin out — that actually works reliably is a critical infrastructure play for the 500M+ people using crypto as a dollar substitute." },
+
+  // ---- GLOBAL BATCH 2: REAL ESTATE / PROPTECH ----
+  { cat: "Real Estate", q: "Why is the rental process in most countries still paper leases, cash deposits, and zero transparency?", effort: "Med", comp: "Med", src: "Global / IH", why: "In most of Africa, Southeast Asia, and LATAM, renting an apartment involves cash deposits held by landlords with no legal protection, handwritten leases, and disputes with no recourse. A digital rental platform — e-lease, escrow deposits, maintenance request tracking, dispute resolution — for any major emerging market city is a massive trust infrastructure play." },
+  { cat: "Real Estate", q: "Why do real estate agents in most countries still manually create property listings with their phone camera?", effort: "Low", comp: "Med", src: "Global / IH", why: "A real estate agent walking through a property spends 2-3 hours photographing, measuring, writing descriptions, and uploading to portals. An AI listing generator — walk through a property with your phone, get a professional listing with floor plan, measurements, and copywritten description in 10 minutes — would save every agent in the world hours per listing." },
+  { cat: "Real Estate", q: "Why is it impossible to know the true cost of owning a home before buying it?", effort: "Low", comp: "Low", src: "Global / IH", why: "Property portals show the purchase price, not the total cost of ownership. A true cost of homeownership calculator — mortgage, property tax, insurance, maintenance reserves, HOA, utility estimates, commute cost — that works for any city globally is a free consumer product that becomes a lead gen tool for mortgage lenders." },
+
+  // ---- GLOBAL BATCH 2: TRANSPORTATION ----
+  { cat: "Transportation", q: "Why do truck drivers in developing countries lose 30% of their time waiting at checkpoints with no digital paperwork?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "A truck driver in India or Nigeria can spend 8-12 hours at a state border crossing for documents that could be verified digitally in 30 seconds. A freight document digitization and e-permit platform — integrated with state transport systems — is a GovTech play being piloted in several African countries with enormous room to scale." },
+  { cat: "Transportation", q: "Why do intercity bus operators in developing countries still sell tickets through physical agents with no route optimization?", effort: "Low", comp: "Med", src: "Global / YC RFS", why: "Intercity bus in Africa, South Asia, and LATAM is one of the most used transport modes but almost entirely undigitized. A bus ticketing and operations platform — online booking, dynamic pricing, route analytics, driver management — for regional bus operators is a proven model (Buupass in Kenya, RedBus in India) with vast untapped markets." },
+  { cat: "Transportation", q: "Why is there no good last-mile delivery network for rural areas in developing countries?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "E-commerce penetration in rural Africa and South Asia is limited not by demand but by delivery infrastructure. A hub-and-spoke last-mile network using motorcycles, cargo bikes, and local agents — with a logistics SaaS layer for route optimization and proof of delivery — is the enabling infrastructure for rural e-commerce." },
+
+  // ---- GLOBAL BATCH 2: LEGAL / GOVTECH ----
+  { cat: "B2B Services", q: "Why do immigrants and visa applicants globally have to pay $3000+ to lawyers for forms they could fill themselves?", effort: "Med", comp: "Med", src: "Global / YC RFS", why: "90% of visa and immigration applications are routine form-filling that any literate person can do with proper guidance. An AI-assisted immigration document platform — answers questions in plain language, auto-fills forms, checks for errors, generates cover letters — could replace most immigration lawyers for standard cases." },
+  { cat: "B2B Services", q: "Why is small claims court still a physical, multi-day process that discourages most people from pursuing legitimate claims?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "Most people with legitimate small claims under $5000 don't bother because the process costs more in time and stress than the claim is worth. An online dispute resolution platform — AI-mediated negotiation, binding arbitration, enforceable awards — that handles small commercial disputes in 2 weeks for $99 is a massive access-to-justice play." },
+  { cat: "SaaS", q: "Why do NGOs and nonprofits waste 60% of their grant management time on spreadsheet reporting?", effort: "Low", comp: "Low", src: "Global / IH", why: "Nonprofits receiving grants from multiple donors spend enormous time on compliance reporting, expense tracking, and impact measurement — often in Excel. A grant management platform designed specifically for small NGOs — milestone tracking, donor-specific reporting templates, impact dashboards — is a deeply underserved vertical SaaS niche." },
+
+  // ---- GLOBAL BATCH 2: CONSUMER / SOCIAL ----
+  { cat: "Consumer Services", q: "Why is there no trusted platform for sharing and borrowing rarely-used household items with neighbors?", effort: "Low", comp: "Med", src: "Global / IH", why: "The average power drill is used for 12 minutes in its lifetime but costs $80. A neighborhood sharing platform — borrow a ladder, lend your pressure washer, rent your camping gear — with a trust layer (identity verified, item insured) is a circular economy consumer play that reduces waste and builds community." },
+  { cat: "Consumer Services", q: "Why do travelers still struggle to find authentic local experiences rather than tourist traps?", effort: "Low", comp: "High", src: "Global / IH", why: "Every city has thousands of locals who would love to share their city authentically — a home cook's dinner, a street art walking tour, a jazz musician's bar crawl — but no good platform connects them with curious travelers. An experiences marketplace focused on authenticity and local curation (not Airbnb Experiences) has been tried but never nailed." },
+  { cat: "Consumer Services", q: "Why is there no good platform for people to find and join local hobby communities?", effort: "Low", comp: "Med", src: "Global / IH", why: "Meetup.com is dying and Facebook Groups are a mess. A local community discovery platform — find people who play chess, do urban sketching, or practice Portuguese near you — with lightweight event planning and a subscription model would serve the millions of people who want real-world connection but can't find their people." },
+  { cat: "Consumer Services", q: "Why do people moving to a new city have no good resource for understanding their new neighborhood?", effort: "Low", comp: "Low", src: "Global / IH", why: "A person moving to Bangalore, Berlin, or Buenos Aires has no good guide to the micro-level realities of their neighborhood — noise levels, parking, flood risk, commute at rush hour, which grocery store is best. A crowdsourced neighborhood intelligence platform — with verified resident reviews on hyperlocal attributes — would be consulted by every person considering a move." },
+
+  // ---- GLOBAL BATCH 2: SOUTHEAST ASIA SPECIFIC ----
+  { cat: "B2B Services", q: "Why do Indonesian and Philippine SMEs have no good tool for managing their Tokopedia/Shopee/Lazada stores across platforms?", effort: "Med", comp: "Med", src: "Global / SEA", why: "An SME selling on 3 Southeast Asian marketplaces simultaneously manages inventory, pricing, and orders in 3 separate apps. A multichannel e-commerce management tool for SEA marketplaces — Tokopedia, Shopee, Lazada, TikTok Shop — is a direct clone of Linnworks/Skubana but for a market those products don't serve." },
+  { cat: "FinTech", q: "Why do millions of unbanked workers in Southeast Asia still rely on loan sharks for emergency cash?", effort: "High", comp: "Med", src: "Global / SEA", why: "A factory worker in Vietnam or domestic helper in Malaysia facing an emergency — medical bill, broken phone, family crisis — has no access to formal emergency credit. An employer-integrated earned wage access product that allows workers to draw up to 50% of earned wages instantly, repaid via payroll deduction, is a proven model (Wagely, GajiGesa) with enormous remaining market." },
+  { cat: "EdTech", q: "Why do Filipino workers going abroad for the first time have no structured preparation for the cultural and legal realities they'll face?", effort: "Low", comp: "Low", src: "Global / SEA", why: "10M+ Filipinos work abroad as domestic workers, nurses, and construction laborers. Before departing, they get minimal preparation on labor rights, banking abroad, remittances, and cultural norms. A pre-departure digital training program — mobile-first, in Filipino, delivered in 5-minute modules — is a social enterprise with OFW remittance as a monetization path." },
+
+  // ---- GLOBAL BATCH 2: AFRICA SPECIFIC ----
+  { cat: "FinTech", q: "Why do African businesses spend weeks waiting for letters of credit to import goods?", effort: "High", comp: "Low", src: "Global / Africa", why: "Import financing in Africa is strangled by slow, expensive traditional trade finance. A digital trade finance platform that uses invoice data, shipping records, and buyer creditworthiness to issue same-day letters of credit and import financing for African SME importers is tackling a $90B+ financing gap." },
+  { cat: "HealthTech", q: "Why is malaria still being diagnosed by visual microscopy in most of sub-Saharan Africa, prone to human error?", effort: "High", comp: "Low", src: "Global / Africa", why: "A trained microscopist examining blood smears for malaria parasites achieves only 75-80% accuracy and requires expensive equipment. AI-powered malaria diagnosis from a phone camera image of a blood smear — at 95%+ accuracy — is a proven technology (Matibabu, Sight Diagnostics) with enormous deployment potential in malaria-endemic regions." },
+  { cat: "AgriTech", q: "Why do African farmers have no crop disease diagnosis tool that works without internet?", effort: "Med", comp: "Low", src: "Global / Africa", why: "A cassava farmer in Ghana watching their crop develop brown leaf spot has no way to identify the disease or find the right treatment without traveling to an extension office. An offline-capable AI crop disease diagnosis app — point phone at the affected plant, get instant diagnosis and treatment recommendation in local language — is proven (Plantix, PlantVillage) but needs better local language support and offline capability." },
+  { cat: "B2B Services", q: "Why do African manufacturers have no good tool for finding and qualifying local suppliers?", effort: "Med", comp: "Low", src: "Global / Africa", why: "A Nigerian food manufacturer sourcing packaging materials or a Kenyan factory buying industrial components has no B2B marketplace to find verified local suppliers with pricing and minimum order data. A B2B supplier discovery platform for African manufacturing — similar to Alibaba but focused on intra-Africa sourcing — would reduce import dependency and support local supply chains." },
+
+  // ---- GLOBAL BATCH 2: LATAM SPECIFIC ----
+  { cat: "FinTech", q: "Why do Argentine and Venezuelan consumers have no safe way to protect savings from hyperinflation?", effort: "Med", comp: "Med", src: "Global / LATAM", why: "In countries with 100%+ annual inflation, ordinary people are desperate for dollar-denominated savings instruments. A stablecoin savings product — deposit local currency, hold in USDC, withdraw when needed — with a simple consumer UX and local cash-in points is a lifeline product in Argentina, Venezuela, and Zimbabwe." },
+  { cat: "B2B Services", q: "Why do Brazilian and Mexican SMEs still process most B2B payments via boleto and wire transfer with 3-5 day settlement?", effort: "Med", comp: "High", src: "Global / LATAM", why: "B2B payments in Brazil still rely heavily on boleto bancário — a payment slip with 1-3 day settlement and 2% fee. A real-time B2B payment network built on PIX and SPEI rails — with invoice financing, credit, and reconciliation — would transform SME cash flow across LATAM's two largest economies." },
+  { cat: "Consumer Services", q: "Why is there no good platform for informal economy workers in LATAM to showcase skills and find clients?", effort: "Low", comp: "Med", src: "Global / LATAM", why: "60%+ of workers in LATAM are in the informal economy — plumbers, electricians, seamstresses, caterers — with no digital presence. A Spanish/Portuguese-language skilled worker marketplace focused on trust signals (video portfolio, neighborhood ratings, WhatsApp reviews) rather than formal credentials is a massive distribution play in a region where GetNinjas and Workana only scratch the surface." },
+
+  // ---- GLOBAL BATCH 2: MIDDLE EAST SPECIFIC ----
+  { cat: "B2B Services", q: "Why do SMEs in the Gulf states have no easy way to navigate the Kafala sponsorship system for hiring expat workers?", effort: "Med", comp: "Low", src: "Global / MENA", why: "Hiring a worker in Saudi Arabia, UAE, or Qatar involves a complex visa sponsorship system with significant compliance risk. A digital employer-of-record platform for Gulf states — handles all Kafala compliance, visa processing, contract management, and payroll for SMEs hiring expat workers — is a high-value compliance SaaS in a region where 90% of private sector workers are expats." },
+  { cat: "EdTech", q: "Why do Arabic-speaking students have dramatically less quality educational content in their language than English speakers?", effort: "Med", comp: "Low", src: "Global / MENA", why: "There are 400M+ Arabic speakers but the overwhelming majority of quality online educational content is in English. An Arabic-first educational content platform — native-language courses in STEM, business, and creative fields, produced with Arabic pedagogical sensibilities, not just translated — is a massive underserved opportunity." },
+
+  // ---- GLOBAL BATCH 2: DEEP TECH / INFRASTRUCTURE ----
+  { cat: "SaaS", q: "Why do hospitals, banks, and governments still run critical operations on software that can't be audited or explained?", effort: "High", comp: "Low", src: "Global / YC RFS", why: "As AI decision-making penetrates healthcare, finance, and government, explainability is becoming a regulatory requirement. An AI audit and explainability layer — plugs into any ML model, generates plain-language explanations of decisions, flags bias, produces compliance reports — is a GRC tool that every enterprise deploying AI will eventually be required to have." },
+  { cat: "SaaS", q: "Why is developer documentation still a painful, manually-maintained afterthought?", effort: "Low", comp: "Med", src: "Global / IH", why: "API documentation goes stale the moment code changes, and writing it is a chore no developer loves. An AI documentation generator that reads code changes, updates documentation automatically, generates example snippets, and answers developer questions is a product that every API company would pay for." },
+  { cat: "SaaS", q: "Why do data teams spend 80% of their time cleaning and wrangling data instead of analyzing it?", effort: "Med", comp: "High", src: "Global / YC RFS", why: "The dirty secret of data science is that most of the work is unglamorous data preparation. A natural language data transformation tool — describe what you want the data to look like, get clean output — that reduces the ETL burden for data teams is the highest-leverage tool in the modern data stack." },
+  { cat: "SaaS", q: "Why is cybersecurity incident response still a manual, slow, expert-dependent process?", effort: "High", comp: "Med", src: "Global / YC RFS", why: "When a company is breached, the response is typically a frantic, expert-dependent scramble. An AI-first incident response platform — automatically contains the breach, maps the blast radius, generates remediation playbooks, drafts stakeholder communications — compresses a 72-hour response into 6 hours." },
+  { cat: "SaaS", q: "Why do hardware companies still spend 3-6 months in back-and-forth with CM factories to get a product manufactured?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "The product development cycle for physical products is brutal — DFM feedback, BOM negotiation, tooling quotes, prototype iterations — mostly over email. A manufacturing coordination platform that digitizes the CM relationship — instant DFM feedback, live BOM pricing, tooling status, prototype tracking — could cut months off every hardware product's time to market." },
+
+  // ---- GLOBAL BATCH 2: SOCIAL IMPACT ----
+  { cat: "EdTech", q: "Why do refugees and displaced people have no recognized pathway to document and certify skills they already have?", effort: "Med", comp: "Low", src: "Global / YC RFS", why: "A qualified doctor, engineer, or teacher who flees their country arrives with credentials that receiving countries don't recognize. A skills assessment and micro-credentialing platform — validated by employers, not just academia — that creates a portable, verifiable record of what a person actually knows and can do could transform labor market integration for the 100M+ displaced people globally." },
+  { cat: "FinTech", q: "Why do domestic violence survivors leaving abusive relationships have no financial safety net or history?", effort: "Low", comp: "Low", src: "Global / IH", why: "Financial abuse — controlling a partner's access to money and credit — is one of the most common forms of domestic abuse, and it leaves survivors with no credit history and no savings when they leave. A non-profit fintech product — no-credit-check savings accounts, secured credit building, financial literacy — specifically for DV survivors is a category with almost no competition and enormous social impact." },
+  { cat: "Healthtech", q: "Why do people in food deserts have no access to affordable nutritional guidance tailored to what they can actually buy?", effort: "Low", comp: "Low", src: "Global / IH", why: "Nutrition apps like MyFitnessPal assume access to a full-service grocery store. A food desert nutrition app — shows healthy meal options available at the dollar store and corner store within a mile, suggests cheap protein sources, generates shopping lists under $30 — is a public health intervention that could serve millions of low-income Americans and similar populations globally." },
+
+  // ---- BONUS: UNSEXY INFRASTRUCTURE ----
+  { cat: "B2B Services", q: "Why do small printing shops and stationery businesses have no digital order management system?", effort: "Low", comp: "Low", src: "IndieHackers", why: "Source: IndieHackers cold-calling SMB research. Every print shop in India manages orders via WhatsApp and phone. A simple print job tracker — order details, file upload, status update, payment — is an absolutely unnoticed gap with a clear paying customer." },
+  { cat: "Home Services", q: "Why do building contractors have no simple tool to manage project timelines and client updates?", effort: "Low", comp: "Low", src: "IndieHackers", why: "Source: IndieHackers SMB problem research. Contractors manage everything verbally or on WhatsApp. A simple project tracker with photo updates, milestone payments, and client access would be adopted by thousands of independent contractors." },
+  { cat: "Transportation", q: "Why do school bus operators track attendance, routes, and parent notifications on paper?", effort: "Low", comp: "Low", src: "Reddit + IndieHackers", why: "Source: Reddit + indie hacker threads. A simple school bus tracking app where parents see real-time location and get drop-off alerts — and operators track attendance — is low competition with a very clear, paying customer (school management)." },
+  { cat: "Consumer Services", q: "Why is there no trustworthy way to verify if a domestic worker (maid, driver, cook) has a clean background?", effort: "Med", comp: "Low", src: "Reddit r/india", why: "Source: Reddit r/india — among the most-asked safety questions. A background verification service for household help — police verification status, past employer reviews — is a high-trust product with real demand in urban India." },
+];
+
+// ─── CATEGORY CONFIG ───
+const catConfig = {
+  "B2B Services":     { dot: "dot-b2b",       label: "B2B Services" },
+  "Healthtech":       { dot: "dot-health",     label: "Healthtech" },
+  "Healthcare":       { dot: "dot-health",     label: "Healthcare" },
+  "FinTech":          { dot: "dot-fintech",    label: "FinTech" },
+  "EdTech":           { dot: "dot-edtech",     label: "EdTech" },
+  "Consumer Services":{ dot: "dot-consumer",   label: "Consumer Services" },
+  "SaaS":             { dot: "dot-saas",       label: "SaaS" },
+  "AgriTech":         { dot: "dot-agri",       label: "AgriTech" },
+  "Environment":      { dot: "dot-env",        label: "Environment" },
+  "Logistics":        { dot: "dot-logistics",  label: "Logistics" },
+  "Real Estate":      { dot: "dot-realestate", label: "Real Estate" },
+  "Transportation":   { dot: "dot-transport",  label: "Transportation" },
+  "E-commerce":       { dot: "dot-ecomm",      label: "E-commerce" },
+  "Home Services":    { dot: "dot-home",       label: "Home Services" },
+  "Food & Beverage":  { dot: "dot-food",       label: "Food & Beverage" },
+  "Payment Issues":   { dot: "dot-payment",    label: "Payment Issues" },
+};
+
+function getDot(cat) {
+  const c = catConfig[cat];
+  if (c) return c.dot;
+  return "dot-other";
+}
+
+// ─── STATE ───
+let activeCategory = "All";
+let sortMode = "default";
+let searchQuery = "";
+
+// ─── BUILD CHIPS ───
+function buildChips() {
+  const cats = ["All", ...new Set(ideas.map(i => i.cat))].sort((a, b) => {
+    if (a === "All") return -1;
+    if (b === "All") return 1;
+    return a.localeCompare(b);
+  });
+  const container = document.getElementById("chips");
+  container.innerHTML = "";
+  cats.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.className = "chip" + (cat === activeCategory ? " active" : "");
+    btn.setAttribute("data-cat", cat);
+    btn.textContent = cat;
+    btn.addEventListener("click", () => {
+      activeCategory = cat;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      render();
+    });
+    container.appendChild(btn);
+  });
+}
+
+// ─── FILTER + SORT ───
+function getFiltered() {
+  let list = [...ideas];
+  if (activeCategory !== "All") list = list.filter(i => i.cat === activeCategory);
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(i =>
+      i.q.toLowerCase().includes(q) ||
+      i.cat.toLowerCase().includes(q) ||
+      i.src.toLowerCase().includes(q) ||
+      i.why.toLowerCase().includes(q)
+    );
+  }
+  if (sortMode === "effort-low") list.sort((a, b) => {
+    const o = { Low: 0, Med: 1, High: 2 };
+    return (o[a.effort] || 1) - (o[b.effort] || 1);
+  });
+  if (sortMode === "comp-low") list.sort((a, b) => {
+    const o = { Low: 0, Med: 1, High: 2 };
+    return (o[a.comp] || 1) - (o[b.comp] || 1);
+  });
+  return list;
+}
+
+// ─── RENDER ───
+function render() {
+  const list = getFiltered();
+  const grid = document.getElementById("grid");
+  document.getElementById("shown-count").textContent = list.length;
+  document.getElementById("total-count").textContent = ideas.length;
+
+  grid.innerHTML = "";
+
+  if (list.length === 0) {
+    grid.innerHTML = `
+      <div class="empty">
+        <div class="empty-icon">◎</div>
+        <div class="empty-title">No problems found</div>
+        <div class="empty-sub">Try a different search or category</div>
+      </div>`;
+    return;
+  }
+
+  // Group by category if showing all
+  if (activeCategory === "All" && !searchQuery && sortMode === "default") {
+    const groups = {};
+    list.forEach(item => {
+      if (!groups[item.cat]) groups[item.cat] = [];
+      groups[item.cat].push(item);
+    });
+    Object.keys(groups).sort().forEach(cat => {
+      const section = document.createElement("div");
+      section.className = "cat-section";
+      const dot = getDot(cat);
+      section.innerHTML = `
+        <div class="cat-header">
+          <div class="cat-dot ${dot}"></div>
+          <div class="cat-title">${cat}</div>
+          <div class="cat-count">${groups[cat].length} problems</div>
+        </div>
+        <div class="cards-grid" id="grid-${cat.replace(/[^a-z0-9]/gi,'_')}"></div>`;
+      grid.appendChild(section);
+      const cardGrid = section.querySelector(".cards-grid");
+      groups[cat].forEach(item => cardGrid.appendChild(makeCard(item)));
+    });
+  } else {
+    const cg = document.createElement("div");
+    cg.className = "cards-grid";
+    list.forEach(item => cg.appendChild(makeCard(item)));
+    grid.appendChild(cg);
+  }
+}
+
+function makeCard(item) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const effortLabel = item.effort === "Low" ? "🟢 Easy Build" : item.effort === "Med" ? "🟡 Med Build" : "🔴 Hard Build";
+  const compLabel   = item.comp   === "Low" ? "🟢 Low Competition" : item.comp === "Med" ? "🟡 Med Competition" : "🔴 High Competition";
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="card-q">${item.q}</div>
+      <div class="card-toggle">+</div>
+    </div>
+    <div class="card-tags">
+      <span class="tag tag-cat">${item.cat}</span>
+      <span class="tag tag-effort-${item.effort}">${effortLabel}</span>
+      <span class="tag tag-comp-${item.comp}">${compLabel}</span>
+      <span class="tag tag-src">${item.src}</span>
+    </div>
+    <div class="card-why">${item.why}</div>`;
+
+  card.addEventListener("click", () => {
+    card.classList.toggle("open");
+  });
+
+  return card;
+}
+
+// ─── INIT ───
+buildChips();
+render();
+
+document.getElementById("search").addEventListener("input", e => {
+  searchQuery = e.target.value.trim();
+  render();
+});
+
+document.getElementById("sortBy").addEventListener("change", e => {
+  sortMode = e.target.value;
+  render();
+});
+</script>
+</body>
+</html>
